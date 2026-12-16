@@ -1,8 +1,10 @@
 // The inline head script has already applied the saved palette before first paint.
 const determineComputedTheme = () => document.documentElement.dataset.theme || "light";
 
+const isThemeSetting = (setting) => ["light", "dark", "system"].includes(setting);
+
 function setThemeSetting(setting) {
-  if (!["light", "dark", "system"].includes(setting)) return;
+  if (!isThemeSetting(setting)) return;
   // Only save an explicit choice. The cookie works even when local storage is read-only.
   try {
     const secure = location.protocol === "https:" ? "; Secure" : "";
@@ -226,7 +228,12 @@ function initTheme() {
 
   systemTheme.addEventListener("change", syncTheme);
   window.addEventListener("storage", (event) => {
-    if (event.key === "theme" || event.key === null) syncTheme();
+    // A storage event can reach another tab before its cookie has updated.
+    if (event.key === "theme" && isThemeSetting(event.newValue)) {
+      applyTheme(event.newValue);
+    } else if (event.key === null || event.key === "theme") {
+      syncTheme();
+    }
   });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) syncTheme();
