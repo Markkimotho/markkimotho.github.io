@@ -23,8 +23,17 @@ body.fixed-top-nav {
 }
 
 body.sticky-bottom-footer {
-  // Remove padding below footer.
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   padding-bottom: 0;
+
+  // Fill spare space on short pages while keeping the footer in normal flow.
+  > [role="main"],
+  > .distill {
+    flex-grow: 1;
+  }
 }
 
 .container {
