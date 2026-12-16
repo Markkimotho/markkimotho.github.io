@@ -9,7 +9,8 @@
   aria-hidden="true"
 >
   <path class="sketch-wash" stroke="none" d="M8 29Q6 17 27 13Q53 8 55 28T39 49Q8 54 8 29Z"/>
-  {% case include.project.slug %}
+  {% assign sketch_slug = include.slug | default: include.project.slug %}
+  {% case sketch_slug %}
     {% when 'tropehaven', 'kionga-docs' %}
       <path pathLength="1" d="M32 19Q22 10 7 13L6 43Q19 39 31 48Q43 39 57 44L56 13Q42 10 32 19L31 48M13 22Q20 21 26 25M13 29Q20 28 25 32M38 24Q44 20 50 21M38 31Q44 27 50 28M31 11V5M23 10L20 6M40 10L43 6"/>
     {% when 'adspower-video-automation' %}
