@@ -7,7 +7,7 @@
       </a>
       <!-- Navbar Toggle -->
       <button
-        class="navbar-toggler ml-auto"
+        class="navbar-toggler"
         type="button"
         aria-controls="navbarNav"
         aria-expanded="false"
@@ -110,25 +110,15 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search (Ctrl K)" aria-label="Search" onclick="openSearchModal()">
-                <i class="ti ti-search" aria-hidden="true"></i>
-              </button>
-            </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <!-- Toggle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" title="Change theme" aria-label="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
-              </button>
-            </li>
-          {% endif %}
         </ul>
+      </div>
+      <div class="nav-tools">
+        {% if site.search_enabled %}
+          <button id="search-toggle" type="button" title="Search (Ctrl K)" aria-label="Search" onclick="openSearchModal()">
+            <i class="ti ti-search" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+        {% if site.enable_darkmode %}{% include theme_switch.liquid %}{% endif %}
       </div>
     </div>
   </nav>

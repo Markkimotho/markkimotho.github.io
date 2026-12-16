@@ -7,7 +7,7 @@
   toggle.addEventListener("click", () => {
     toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
   });
-  nav.querySelector("#navbarNav").addEventListener("click", (event) => {
+  nav.addEventListener("click", (event) => {
     if (event.target.closest("a, #search-toggle")) close();
   });
   document.addEventListener("click", (event) => {

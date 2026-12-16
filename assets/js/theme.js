@@ -2,6 +2,14 @@
 const determineComputedTheme = () => document.documentElement.dataset.theme || "light";
 
 function setThemeSetting(setting) {
+  if (!["light", "dark", "system"].includes(setting)) return;
+  // Only save an explicit choice. The cookie works even when local storage is read-only.
+  try {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `mt_theme=${setting}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  } catch {
+    // Local storage is also used by existing visitors and for cross-tab updates.
+  }
   try {
     localStorage.setItem("theme", setting);
   } catch {
@@ -13,14 +21,24 @@ function setThemeSetting(setting) {
 function updateToggle(theme) {
   const button = document.getElementById("light-toggle");
   if (!button) return;
-  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-  button.title = label;
-  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-checked", String(theme === "dark"));
+  button.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 }
 
+let restoreTransitions;
 function applyTheme(setting) {
+  const previous = determineComputedTheme();
   renderTheme(setting);
   const theme = determineComputedTheme();
+  if (previous === theme) return;
+
+  // Skip inherited fades for one paint, even when the switch is tapped repeatedly.
+  const root = document.documentElement;
+  root.classList.add("changing-theme");
+  cancelAnimationFrame(restoreTransitions);
+  restoreTransitions = requestAnimationFrame(() => {
+    restoreTransitions = requestAnimationFrame(() => root.classList.remove("changing-theme"));
+  });
   updateToggle(theme);
   setHighlight(theme);
   setGiscusTheme(theme);
@@ -209,6 +227,9 @@ function initTheme() {
   systemTheme.addEventListener("change", syncTheme);
   window.addEventListener("storage", (event) => {
     if (event.key === "theme" || event.key === null) syncTheme();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncTheme();
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) syncTheme();

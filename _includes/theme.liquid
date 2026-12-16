@@ -13,13 +13,18 @@
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   function readThemeSetting() {
     try {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') return saved;
+      const saved = document.cookie.match(/(?:^|;\s*)mt_theme=(dark|light|system)(?:;|$)/);
+      if (saved) return saved[1];
     } catch {
-      // Storage can be unavailable in privacy mode.
-      return document.documentElement.dataset.themeSetting || 'system';
+      // Cookies and local storage can be restricted independently.
     }
-    return 'system';
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+    } catch {
+      // Keep the current page usable when neither store is available.
+    }
+    return document.documentElement.dataset.themeSetting || 'system';
   }
   function renderTheme(setting) {
     const root = document.documentElement;

@@ -9,6 +9,12 @@ Dir.chdir(ARGV.fetch(0, '_site')) do
     "/#{path}?v=#{Digest::SHA256.file(path).hexdigest[0, 16]}"
   end
 
+  # PurgeCSS previously stripped the selectors that changed the icon after a click.
+  css = File.read('assets/css/main.css')
+  %w[theme-thumb theme-moon theme-sun].each do |part|
+    abort "Missing dark mode style for #{part}" unless css.match?(/\[data-theme=["']?dark["']?\][^{}]*\.#{part}\b/)
+  end
+
   checked = 0
   (Dir['**/index.html'] + ['404.html']).each do |file|
     doc = Nokogiri::HTML(File.read(file))
@@ -17,6 +23,9 @@ Dir.chdir(ARGV.fetch(0, '_site')) do
     nav = doc.css('#navbarNav a.nav-link')
     abort "Unexpected navigation in #{file}" unless nav.map { |a| a['href'] } == routes
     abort "Missing mobile menu on #{file}" unless doc.at_css('button[aria-controls="navbarNav"][aria-expanded="false"]')
+    switch = doc.at_css('#navbar button#light-toggle[role="switch"]')
+    abort "Missing theme switch in #{file}" unless switch&.at_css('.theme-sun') && switch.at_css('.theme-moon')
+    abort "Theme switch hidden inside menu in #{file}" if doc.at_css('#navbarNav #light-toggle')
     links = doc.css('link[rel="stylesheet"]').map { |link| link['href'] }
     abort "Stale CSS on #{file}" unless (styles - links).empty?
     first_style = doc.at_css('head link[rel="stylesheet"]')
