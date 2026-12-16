@@ -255,11 +255,9 @@
       }
     }
     .people-links {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.25rem;
+      gap: 0.25rem 0.85rem;
       a {
-        justify-self: start;
+        white-space: normal;
       }
     }
   }
