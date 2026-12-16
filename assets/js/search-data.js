@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-repositories",
           title: "Repositories",
-          description: "Code, experiments, and work in progress.",
+          description: "The public repositories I’ve worked on most, ranked by my GitHub commits.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/repositories/";
