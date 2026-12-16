@@ -1,20 +1,7 @@
 <div class="project-tile">
   <a class="project-entry" href="{{ project.url | relative_url }}" aria-label="Read about {{ project.title | escape }}">
     {% include project_sketch.liquid project=project %}
-    <svg
-      class="project-entry-arrow"
-      width="23"
-      height="23"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.9"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 19Q10 11 19 5M8 5L19 4L19 15"/>
-    </svg>
+    {% include project_arrow.liquid %}
     <h3>{{ project.title | escape }}</h3>
     <p>{{ project.description | escape }}</p>
   </a>

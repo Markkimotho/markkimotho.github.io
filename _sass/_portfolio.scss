@@ -119,18 +119,57 @@ h6 {
   }
 }
 
+.active-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.1rem;
+}
+
+.project-entry.active-repo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+
+  h3 {
+    margin: 0;
+  }
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  .repo-activity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 0.75rem;
+    margin-top: auto;
+    font-size: 0.86rem;
+
+    span:first-child {
+      color: var(--global-theme-color);
+      font-weight: 600;
+    }
+  }
+}
+
 .portfolio-repositories {
-  > article > p:first-child {
-    color: var(--global-text-color-light);
-    font-size: 1.02rem;
-    line-height: 1.7;
-    max-width: 44rem;
+  @media (max-width: 575.98px) {
+    .project-group-heading {
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      span {
+        order: 1;
+        width: 100%;
+      }
+    }
   }
 }
 
 .portfolio-repositories .repo {
   max-width: 100%;
   min-width: 0;
+  container-type: inline-size;
   a:not(.repo-text-card) {
     display: block;
   }
@@ -140,6 +179,7 @@ h6 {
 }
 
 .github-overview {
+  margin-bottom: 1rem;
   max-width: 32rem;
 }
 .github-repository-grid {
@@ -156,16 +196,25 @@ h6 {
   gap: 0.65rem;
   height: 100%;
   background: var(--global-card-bg-color);
-  padding: 1rem 1.25rem;
+  padding: 4.5% 6%;
   border: 1px solid var(--global-divider-color);
   border-radius: 0.65rem;
-  color: var(--global-text-color);
   text-align: left;
   overflow-wrap: anywhere;
+  line-height: 1.25;
 
+  strong {
+    display: flex;
+    gap: 0.55rem;
+    color: var(--global-theme-color);
+    font-size: clamp(1rem, 4.5cqw, 1.45rem);
+
+    i {
+      color: var(--ink-accent);
+    }
+  }
   > span {
-    color: var(--global-text-color-light);
-    font-size: 0.9rem;
+    font-size: clamp(0.9rem, 3.25cqw, 1.05rem);
   }
 
   > .repo-text-card-action {

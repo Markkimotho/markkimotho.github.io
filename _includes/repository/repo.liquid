@@ -15,13 +15,17 @@
   {% assign fallback_note = site.data.repositories.github_repo_fallbacks[include.repository] %}
   {% if fallback_note %}
     <a class="repo-text-card" href="https://github.com/{{ include.repository }}">
-      <strong>{{ include.repository | escape }}</strong>
+      <strong>
+        <i class="ti ti-book-2" aria-hidden="true"></i>
+        {% if show_owner %}{{ include.repository | escape }}{% else %}{{ repo_url.last | escape }}{% endif %}
+      </strong>
       <span>{{ fallback_note | escape }}</span>
       <span class="repo-text-card-action">View repository →</span>
     </a>
   {% else %}
     <a href="https://github.com/{{ include.repository }}">
       <img
+        loading="lazy"
         width="400"
         height="140"
         class="only-light w-100"
@@ -29,6 +33,7 @@
         src="{{ site.repo_stats_url }}/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&{{ site.repo_palette_light }}&show_owner={{ show_owner }}&description_lines_count={{ max_lines }}"
       >
       <img
+        loading="lazy"
         width="400"
         height="140"
         class="only-dark w-100"

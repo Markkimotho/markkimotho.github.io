@@ -1,18 +1,72 @@
 github_users:
-  - markkimotho
+  - Markkimotho
+
+# Public GitHub commit contributions through the last complete day of this snapshot.
+# Each active day has at least one commit contribution from Mark.
+activity_period: August 1 – December 15, 2026
+most_active:
+  - repository: Markkimotho/Tayarishe
+    title: Tayarishe
+    slug: tayarishe
+    description: Turn your notes into practice interviews, quizzes and flashcards with answers that cite your sources.
+    commits: 396
+    days: 47
+  - repository: kiongahq/platform
+    title: Kionga Platform
+    slug: kionga-platform
+    description: The API and web console for running machine learning pipelines, models and AI agents on your own infrastructure.
+    commits: 319
+    days: 26
+  - repository: kiongahq/docs
+    title: Kionga Docs
+    slug: kionga-docs
+    description: Guides for setting up Kionga, training models and deploying agents.
+    commits: 163
+    days: 22
+  - repository: Markkimotho/hadithi
+    title: Hadithi
+    slug: hadithi
+    description: Play through folk tales in your browser. Roll dice, find clues and see how your choices change the story.
+    commits: 123
+    days: 56
+  - repository: kiongahq/deploy
+    title: Kionga Deploy
+    slug: kionga-deploy
+    description: Run Kionga locally with Docker Compose, on a single virtual machine or on Kubernetes with Helm.
+    commits: 103
+    days: 24
+  - repository: Markkimotho/automation-scripts-utils
+    title: Automation Scripts & Utils
+    slug: automation-scripts-utils
+    description: Bash and Python scripts for recurring tasks like merging repositories, rebuilding environments and auditing dependencies.
+    commits: 78
+    days: 3
 
 repo_description_lines_max: 2
 
-# Keep the link when a repository cannot provide a public stats card.
+# Use a text card when the GitHub description is missing or too long for the image.
 github_repo_fallbacks:
-  uzi-org/edusight-africa: Repository details are not publicly available. Open on GitHub if you have access.
+  Markkimotho/markkimotho.github.io: This portfolio, built with Jekyll, hand-drawn SVGs and an automatic Substack feed.
+  Markkimotho/make-an-order: A Flask point-of-sale system for orders, inventory and customer notifications.
+  Markkimotho/calculator-x: Seventeen calculators for everyday decisions about time, money and work.
+  Markkimotho/etch_a_sketch: A browser drawing board with a resizable grid.
+  Markkimotho/Financial-Transaction-Monitoring-Analytics-Tool: A Django REST API for tracking and analyzing financial transactions.
 
-# Public repositories selected for the GitHub-backed cards.
 github_repos:
-  - Markkimotho/automation-scripts-utils
-  - uzi-org/edusight-africa
+  - Markkimotho/markkimotho.github.io
+  - kiongahq/agent-runtime
+  - kiongahq/workspace
+  - Markkimotho/make-an-order
+  - kiongahq/sdk-python
+  - kiongahq/serving
+  - kiongahq/trace-proxy
+  - kiongahq/.github
+  - kiongahq/pipeline-runner
+  - semajehq/semaje
+  - kiongahq/contracts
+  - Markkimotho/calculator-x
   - Markkimotho/SketchTogether
-  - Markkimotho/PreparationPalAI
+  - uzi-org/edusight-docs
   - Markkimotho/etch_a_sketch
   - Markkimotho/lumina-analytics-project
   - Markkimotho/Financial-Transaction-Monitoring-Analytics-Tool

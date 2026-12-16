@@ -1,0 +1,12 @@
+<div class="project-tile">
+  <a class="project-entry active-repo" href="https://github.com/{{ include.repo.repository }}">
+    {% include project_sketch.liquid project=include.repo %}
+    {% include project_arrow.liquid %}
+    <h3>{{ include.repo.title | escape }}</h3>
+    <p>{{ include.repo.description | escape }}</p>
+    <div class="repo-activity">
+      <span>{{ include.repo.commits }} commits</span>
+      <span>{{ include.repo.days }} active days</span>
+    </div>
+  </a>
+</div>
