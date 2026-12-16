@@ -20,7 +20,11 @@ layout: default
         <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" aria-label="LinkedIn" title="LinkedIn">
           <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
         </a>
-        <a href="{{ site.data.socials.custom_social.url }}" aria-label="Substack" title="Substack">
+        <a
+          href="{{ site.data.socials.custom_social.url }}"
+          aria-label="{{ site.data.socials.custom_social.title | escape }}"
+          title="{{ site.data.socials.custom_social.title | escape }}"
+        >
           <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
             <path d="M0 0h20v2H0zm0 4.5h20v2H0zM0 9h20v13l-10-5.7L0 22z"/>
           </svg>

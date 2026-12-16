@@ -5,7 +5,9 @@
     <div>
       {% if source == 1 %}
         {% assign posts = substack %}
-        <h3><a href="{{ '/blog/tag/substack/' | relative_url }}">On Substack</a></h3>
+        <h3>
+          <a href="{{ '/blog/tag/substack/' | relative_url }}">{{ site.data.socials.custom_social.title | escape }}</a>
+        </h3>
       {% else %}
         {% assign posts = notes %}
         <h3><a href="{{ '/blog/category/projects/' | relative_url }}">Project notes</a></h3>

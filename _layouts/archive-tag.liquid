@@ -4,9 +4,11 @@ layout: default
 <div class="post portfolio-writing">
   <header class="post-header">
     {% include page_sketch.liquid kind='archive' %}
-    <h1 class="post-title">{{ page.title | escape }}</h1>
     {% if page.title == 'Substack' %}
+      <h1 class="post-title">{{ site.data.socials.custom_social.title | escape }}</h1>
       <a href="{{ site.data.socials.custom_social.url }}subscribe">Subscribe on Substack ↗</a>
+    {% else %}
+      <h1 class="post-title">{{ page.title | escape }}</h1>
     {% endif %}
   </header>
 

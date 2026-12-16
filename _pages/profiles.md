@@ -24,7 +24,7 @@ portfolio_section: people
       <a href="mailto:kimothomark93@gmail.com">Email <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/Markkimotho">GitHub <span aria-hidden="true">↗</span></a>
       <a href="https://www.linkedin.com/in/mark-tinega">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="https://ktinega.substack.com">Substack <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.data.socials.custom_social.url }}">{{ site.data.socials.custom_social.title | escape }} <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   {% include people/portrait.liquid %}

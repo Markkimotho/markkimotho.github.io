@@ -14,8 +14,9 @@
       {% if include.active_tag == 'Substack' %}
         aria-current="page"
       {% endif %}
-      >Substack</a
     >
+      {{- site.data.socials.custom_social.title | escape -}}
+    </a>
   {% endif %}
   {% if site.categories.projects %}
     <a

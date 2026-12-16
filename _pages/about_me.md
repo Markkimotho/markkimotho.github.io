@@ -16,7 +16,7 @@ Around the same time, I met Sam, a new kid on the block who owned an HP computer
 
 ### The Journey
 
-Fast forward to today, and I’m still chasing that same curiosity. I’ve built apps, written about technology, and explored the intersection of code and creativity. My blog, [Mark's Substack](https://ktinega.substack.com), is where I share my thoughts on programming, personal growth, and the future of tech. I’m also preparing to take the next big step in my journey: graduate studies in computer science, where I hope to dive deeper into artificial intelligence, machine learning, and systems design.
+Fast forward to today, and I’m still chasing that same curiosity. I’ve built apps, written about technology, and explored the intersection of code and creativity. My blog, [{{ site.data.socials.custom_social.title }}]({{ site.data.socials.custom_social.url }}), is where I share my thoughts on programming, personal growth, and the future of tech. I’m also preparing to take the next big step in my journey: graduate studies in computer science, where I hope to dive deeper into artificial intelligence, machine learning, and systems design.
 
 ### The Vision
 
@@ -28,6 +28,6 @@ I’m always open to collaborations, conversations, and new ideas. If you’re w
 
 - **Email**: [kimothomark93@gmail.com](mailto:kimothomark93@gmail.com)
 - **LinkedIn**: [Mark Tinega](https://www.linkedin.com/in/mark-tinega)
-- **Blog**: [Mark's Substack](https://ktinega.substack.com)
+- **Blog**: [{{ site.data.socials.custom_social.title }}]({{ site.data.socials.custom_social.url }})
 
 Thanks for stopping by. Let’s build something amazing together! Cheers!
