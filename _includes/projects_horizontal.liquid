@@ -1,6 +1,6 @@
 <div class="project-tile">
   <a class="project-entry" href="{{ project.url | relative_url }}" aria-label="Read about {{ project.title | escape }}">
-    {% include project_sketch.liquid %}
+    {% include project_sketch.liquid project=project %}
     <svg
       class="project-entry-arrow"
       width="23"

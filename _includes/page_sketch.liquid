@@ -1,0 +1,56 @@
+{% if page.portfolio_section == 'projects' %}
+  {% include plane.liquid %}
+{% elsif page.collection == 'projects' %}
+  <div class="header-sketch detail-sketch" aria-hidden="true">
+    {% include project_sketch.liquid project=page %}
+  </div>
+{% else %}
+  <svg
+    class="header-sketch"
+    viewBox="0 0 184 112"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {% case include.kind %}
+      {% when 'repositories' %}
+        <path class="outline" pathLength="1" d="M39 82L34 19Q94 14 149 17L144 81L39 82L18 95Q78 99 165 94L144 81"/>
+        <path class="detail" d="M46 72L43 27L140 25L137 72ZM76 88L108 87M62 41L77 51L63 60"/>
+        <path class="accent" d="M86 60L108 59M154 9L159 4M161 17L174 13M162 26L170 29"/>
+      {% when 'cv' %}
+        <g transform="rotate(-7 92 56)">
+          <path class="outline" pathLength="1" d="M87 11L59 10Q56 54 57 101Q89 99 130 101L128 11L100 10"/>
+          <path class="detail" d="M87 18V9Q93 0 100 9L101 18L87 18ZM70 32L102 31M70 43L115 42M70 54L103 54M70 65L93 64"/>
+          <path class="accent" pathLength="1" d="M71 88C86 79 91 64 84 71Q74 82 83 86C88 88 94 74 94 81S102 79 104 82Q105 85 118 81"/>
+        </g>
+        <path class="detail" d="M42 31L30 25M40 42L22 40M42 52L34 56"/>
+      {% when 'people', 'about' %}
+        <path class="outline" pathLength="1" d="M48 42C51 108 114 116 123 42C97 36 53 38 48 42C55 51 111 51 123 42"/>
+        <path class="detail" d="M122 49C153 37 155 77 111 77M62 61Q65 74 77 80M30 91Q87 96 143 90M66 101L114 99"/>
+        <path class="accent" pathLength="1" d="M74 32C59 21 87 21 74 8"/>
+        <path class="accent" pathLength="1" d="M92 31C77 20 104 17 93 4"/>
+        <path class="accent" pathLength="1" d="M107 32Q100 26 108 18"/>
+      {% when 'news' %}
+        <g transform="rotate(-7 93 60)">
+          <path class="outline" pathLength="1" d="M39 30Q85 33 146 30L143 93L40 91L39 30"/>
+          <path class="detail" d="M40 32L93 70L145 31M42 89L78 60M107 60L142 91"/>
+          <path class="accent" d="M76 21L70 10M91 19L92 4M105 21L112 11"/>
+        </g>
+      {% when 'archive' %}
+        <path class="outline" pathLength="1" d="M92 33Q66 16 33 24L32 86Q66 77 92 95Q122 77 154 86L152 24Q114 16 92 33L92 95"/>
+        <path class="detail" d="M24 36L23 94Q59 87 86 99M161 34L163 94Q129 87 99 99M46 42Q62 39 78 47M46 55Q62 52 75 59M107 47Q121 41 137 42M107 59L122 55"/>
+        <path class="accent" d="M79 17L73 8M92 15L94 3M105 18L113 10"/>
+      {% else %}
+        <path class="outline" pathLength="1" d="M6 94C26 78 58 79 55 91C52 102 24 97 45 88C62 80 69 99 96 85"/>
+        <g class="pencil">
+          <path fill="var(--ink-accent)" d="M105 68L150 12Q164 13 167 25L122 80L99 84Z"/>
+          <path fill="var(--global-bg-color)" d="M105 68L121 80L98 85Z"/>
+          <path d="M101 79L106 83L99 84ZM112 73L151 26M144 20L160 32M140 26L155 38"/>
+        </g>
+        <path class="accent" d="M130 84L142 88M135 73L152 72M138 62L145 58"/>
+    {% endcase %}
+  </svg>
+{% endif %}

@@ -1,0 +1,30 @@
+{% comment %}Resolve the canvas color before the first stylesheet or external script loads.{% endcomment %}
+<style>
+  :root {
+    color-scheme: light;
+    background-color: var(--global-bg-color, #fbfaf6);
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    background-color: var(--global-bg-color, #191a18);
+  }
+</style>
+<script>
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function readThemeSetting() {
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Storage can be unavailable in privacy mode.
+      return document.documentElement.dataset.themeSetting || 'system';
+    }
+    return 'system';
+  }
+  function renderTheme(setting) {
+    const root = document.documentElement;
+    root.dataset.themeSetting = setting;
+    root.dataset.theme = setting === 'system' ? (systemTheme.matches ? 'dark' : 'light') : setting;
+  }
+  renderTheme(readThemeSetting());
+</script>

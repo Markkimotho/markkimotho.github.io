@@ -3,6 +3,7 @@ layout: default
 ---
 <div class="post portfolio-cv">
   <header class="post-header">
+    {% include page_sketch.liquid kind='cv' %}
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-description">{{ page.description }}</p>
     {% if page.cv_pdf %}

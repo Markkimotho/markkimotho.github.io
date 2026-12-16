@@ -20,6 +20,7 @@ pagination:
 <div class="post portfolio-writing">
 
 <header class="post-header">
+  {% include page_sketch.liquid kind="writing" %}
   <h1 class="post-title">{{ page.title }}</h1>
   <p class="post-description">{{ site.blog_description }}</p>
 </header>

@@ -3,6 +3,7 @@ layout: default
 ---
 <div class="post">
   <header class="post-header">
+    {% include page_sketch.liquid kind='archive' %}
     <h1 class="post-title">{{ page.date | date: '%Y' }}</h1>
     <p class="post-description">Posts from this year.</p>
   </header>

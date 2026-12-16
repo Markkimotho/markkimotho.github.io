@@ -1,21 +1,33 @@
 {% if paginator.total_pages > 1 %}
-  <nav aria-label="Blog page navigation">
-    <ul class="pagination pagination-lg justify-content-center">
-      <li class="page-item {% unless paginator.previous_page %}disabled{% endunless %}">
-        <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}" tabindex="-1" aria-disabled="{{ paginator.previous_page }}"
-          >&lt;</a
-        >
-      </li>
-      {% if paginator.page_trail %}
-        {% for trail in paginator.page_trail %}
-          <li class="page-item {% if page.url == trail.path %}active{% endif %}">
-            <a class="page-link" href="{{ trail.path | relative_url | remove: 'index.html' }}" title="{{ trail.title }}">{{ trail.num }}</a>
-          </li>
-        {% endfor %}
-      {% endif %}
-      <li class="page-item {% unless paginator.next_page %}disabled{% endunless %}">
-        <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">&gt;</a>
-      </li>
-    </ul>
+  {% capture arrow %}
+    <svg viewBox="0 0 54 26" width="49" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M3 17Q20 8 50 13M38 3L51 13L36 23"/>
+    </svg>
+  {% endcapture %}
+  <nav aria-label="Writing pages" class="sketch-pager">
+    {% if paginator.previous_page %}
+      <a rel="prev" href="{{ paginator.previous_page_path | relative_url | remove: 'index.html' }}">{{ arrow }}Previous</a>
+    {% else %}
+      <span aria-disabled="true">{{ arrow }}Previous</span>
+    {% endif %}
+    <div class="page-numbers">
+      {% for trail in paginator.page_trail %}
+        {% if trail.num == paginator.page %}
+          <span aria-current="page">
+            {{ trail.num }}
+            <svg viewBox="0 0 50 48" aria-hidden="true" fill="none" stroke="var(--ink-accent)" stroke-linecap="round" stroke-width="2.6">
+              <path pathLength="1" d="M39 8C24 -1 2 12 4 29C7 52 44 48 46 23C48 7 29 1 16 9"/>
+            </svg>
+          </span>
+        {% else %}
+          <a href="{{ trail.path | relative_url | remove: 'index.html' }}" aria-label="Page {{ trail.num }}">{{ trail.num }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if paginator.next_page %}
+      <a rel="next" href="{{ paginator.next_page_path | relative_url | remove: 'index.html' }}">Next{{ arrow }}</a>
+    {% else %}
+      <span aria-disabled="true">Next{{ arrow }}</span>
+    {% endif %}
   </nav>
 {% endif %}

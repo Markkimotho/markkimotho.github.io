@@ -818,9 +818,6 @@ h6 {
   }
 }
 .portfolio-cv {
-  .post-header {
-    position: relative;
-  }
   .resume-download {
     display: inline-flex;
     gap: 0.4rem;
@@ -837,11 +834,6 @@ h6 {
       background: var(--global-theme-color);
       text-decoration: none;
     }
-    @media (min-width: 660px) {
-      position: absolute;
-      top: 0;
-      right: 0;
-    }
   }
   .cv-sections {
     display: flex;
@@ -856,17 +848,18 @@ h6 {
       background: transparent;
       padding-inline: 0;
     }
-    .badge {
-      background: transparent !important;
-      color: var(--global-theme-color) !important;
-      box-shadow: none;
-      font-size: 0.83rem;
-      text-transform: none !important;
+    .cv-year {
+      color: var(--global-theme-color);
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
     .font-weight-light {
       font-weight: 400 !important;
     }
     .table-cv {
+      color: var(--global-text-color);
       line-height: 1.55;
     }
     .table-cv.table-responsive {
@@ -878,7 +871,7 @@ h6 {
       width: 12rem;
     }
     a.btncv {
-      border: none;
+      border: none !important;
       padding: 0;
       text-transform: none;
       font-size: 1rem;
@@ -900,11 +893,5 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-people .people-play li {
     transition: none;
-  }
-  html.transition,
-  html.transition *,
-  html.transition *::before,
-  html.transition *::after {
-    transition: none !important;
   }
 }

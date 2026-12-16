@@ -1,7 +1,7 @@
 // add bootstrap classes to tables
 $(document).ready(function () {
   $("table").each(function () {
-    if (determineComputedTheme() == "dark") {
+    if (!this.classList.contains("table-cv") && determineComputedTheme() == "dark") {
       $(this).addClass("table-dark");
     } else {
       $(this).removeClass("table-dark");

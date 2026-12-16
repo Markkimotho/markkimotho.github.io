@@ -1,31 +1,27 @@
-// Has to be in the head tag, otherwise a flicker effect will occur.
+// The inline head script has already applied the saved palette before first paint.
+const determineComputedTheme = () => document.documentElement.dataset.theme || "light";
 
-// Toggle through light, dark, and system theme settings.
-let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
+function setThemeSetting(setting) {
+  try {
+    localStorage.setItem("theme", setting);
+  } catch {
+    // Keep the control usable even when the browser blocks storage.
   }
-};
+  applyTheme(setting);
+}
 
-// Change the theme setting and apply the theme.
-let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+function updateToggle(theme) {
+  const button = document.getElementById("light-toggle");
+  if (!button) return;
+  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+}
 
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
-  applyTheme();
-};
-
-// Apply the computed dark or light theme to the website.
-let applyTheme = () => {
-  let theme = determineComputedTheme();
-
-  transTheme();
+function applyTheme(setting) {
+  renderTheme(setting);
+  const theme = determineComputedTheme();
+  updateToggle(theme);
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -50,10 +46,8 @@ let applyTheme = () => {
     setVegaLiteTheme(theme);
   }
 
-  document.documentElement.setAttribute("data-theme", theme);
-
   // Add class to tables.
-  let tables = document.getElementsByTagName("table");
+  let tables = document.querySelectorAll("table:not(.table-cv)");
   for (let i = 0; i < tables.length; i++) {
     if (theme == "dark") {
       tables[i].classList.add("table-dark");
@@ -81,7 +75,7 @@ let applyTheme = () => {
       background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
     });
   }
-};
+}
 
 let setHighlight = (theme) => {
   if (theme == "dark") {
@@ -198,55 +192,25 @@ let setSearchTheme = (theme) => {
   }
 };
 
-let transTheme = () => {
-  document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
-    document.documentElement.classList.remove("transition");
-  }, 500);
-};
-
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
-  }
-  return themeSetting;
-};
-
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
+function initTheme() {
+  setHighlight(determineComputedTheme());
+  document.addEventListener("DOMContentLoaded", () => updateToggle(determineComputedTheme()));
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("#light-toggle")) {
+      setThemeSetting(determineComputedTheme() === "dark" ? "light" : "dark");
     }
-  } else {
-    return themeSetting;
+  });
+
+  function syncTheme() {
+    const setting = readThemeSetting();
+    if (setting !== document.documentElement.dataset.themeSetting || setting === "system") applyTheme(setting);
   }
-};
 
-let initTheme = () => {
-  let themeSetting = determineThemeSetting();
-
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+  systemTheme.addEventListener("change", syncTheme);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme" || event.key === null) syncTheme();
   });
-
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) syncTheme();
   });
-};
+}

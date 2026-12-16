@@ -16,6 +16,7 @@ layout: default
 
 <div class="post">
   <header class="post-header">
+    {% include page_sketch.liquid kind=page.collection %}
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
       Published {{ page.date | date: '%B %d, %Y' }}

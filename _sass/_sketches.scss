@@ -1,0 +1,145 @@
+// Page illustrations share the stroke and underline timing of the home page.
+.post > .post-header {
+  display: flow-root;
+
+  .post-title {
+    overflow-wrap: anywhere;
+  }
+
+  .header-sketch {
+    float: right;
+    width: clamp(5.2rem, 20%, 11rem);
+    margin: -0.25rem 3% 0 1rem;
+    overflow: visible;
+    color: var(--global-text-color);
+
+    .accent {
+      stroke: var(--ink-accent);
+      stroke-width: 3.2;
+    }
+  }
+
+  .detail-sketch {
+    --wash: #ffa677;
+    .project-sketch {
+      width: 60%;
+      margin: auto;
+    }
+  }
+}
+
+.sketch-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  margin: 2rem 0;
+  font:
+    600 1.55rem/1.2 "Caveat",
+    cursive;
+
+  a,
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--global-text-color);
+    min-height: 44px;
+    gap: 0.5rem;
+  }
+  a:is(:hover, :focus-visible) {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  > :first-child svg {
+    transform: scaleX(-1);
+  }
+  > [aria-disabled] {
+    color: var(--global-text-color-light);
+    opacity: 0.6;
+  }
+  .page-numbers {
+    display: flex;
+    a,
+    span {
+      width: 44px;
+      position: relative;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post > .post-header .header-sketch {
+    margin-right: 0;
+    margin-left: 0.5rem;
+    width: 25%;
+  }
+  .sketch-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    .page-numbers {
+      grid-area: 1 / 1 / 2 / 3;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    > :first-child {
+      justify-self: start;
+    }
+    > :last-child {
+      justify-self: end;
+    }
+    > :is(a, span) svg {
+      width: 2rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post > .post-header .post-title::after {
+    animation: sweep-underline 480ms 100ms ease-out backwards;
+  }
+  .header-sketch .outline,
+  .detail-sketch .project-sketch path:last-child,
+  .sketch-pager .page-numbers path {
+    stroke-dasharray: 1;
+    animation: draw-stroke 860ms 180ms ease-in-out backwards;
+  }
+  .header-sketch .detail {
+    animation: sweep-underline 460ms 680ms ease-out backwards;
+  }
+  .header-sketch .accent {
+    animation: sweep-underline 320ms 1050ms ease-out backwards;
+    &[pathLength] {
+      stroke-dasharray: 1;
+      animation-name: draw-stroke;
+      animation-duration: 490ms;
+    }
+  }
+  .header-sketch .pencil {
+    animation: write-line 860ms 180ms ease-in-out backwards;
+  }
+  @keyframes write-line {
+    from {
+      transform: translate(-92px, 9px);
+    }
+    45% {
+      transform: translate(-44px, 5px);
+    }
+    65% {
+      transform: translate(-64px, 8px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .sketch-pager > a:is(:hover, :focus-visible) path {
+    stroke-dasharray: 1;
+    animation: draw-stroke 350ms ease-out;
+  }
+}

@@ -3,6 +3,7 @@ layout: default
 ---
 <div class="post portfolio-writing">
   <header class="post-header">
+    {% include page_sketch.liquid kind='archive' %}
     <h1 class="post-title">
       {% if page.title == 'projects' %}Project notes{% else %}{{ page.title | escape }}{% endif %}
     </h1>

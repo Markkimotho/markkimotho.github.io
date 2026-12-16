@@ -18,7 +18,8 @@ layout: default
     </nav>
   {% endif %}
   <header class="post-header">
-    {% if page.portfolio_section == 'projects' %}{% include plane.liquid %}{% endif %}
+    {% assign sketch = page.portfolio_section | default: page.slug %}
+    {% include page_sketch.liquid kind=sketch %}
     <h1 class="post-title">
       {% if page.description_as_heading %}{{ page.description }}{% else %}{{ page.title }}{% endif %}
     </h1>
