@@ -27,7 +27,7 @@ module ExternalPosts
 
     def fetch_from_rss(site, src)
       entries = read_feed(src)
-      if src['rss2json_fallback']
+      if src['name'] == 'substack.com' && site
         entries = substack_entries(site, src, entries)
       elsif !entries
         entries = cached_entries(site&.data&.dig('external_feed_fallbacks', src['name']))
@@ -45,7 +45,7 @@ module ExternalPosts
         raise "HTTP #{response.code}" unless response.code == 200
 
         entries = Feedjira.parse(response.body.to_s).entries
-        raise 'Empty feed' if entries.empty?
+        raise 'Empty feed' if entries.empty? && src['name'] == 'substack.com'
 
         return entries
       rescue StandardError => e
@@ -80,11 +80,15 @@ module ExternalPosts
     end
 
     def substack_entries(site, src, entries)
-      source = entries ? 'RSS' : 'RSS2JSON'
-      fresh = substack_metadata(entries || mirrored_entries(src), src)
+      source = 'RSS'
+      fresh = substack_metadata(Array(entries), src)
+      if fresh.empty? && src['rss2json_fallback']
+        source = 'RSS2JSON'
+        fresh = substack_metadata(mirrored_entries(src), src)
+      end
       if fresh.empty?
         Jekyll.logger.warn 'External posts:', 'No usable Substack updates. Keeping the previous archive.'
-        puts '::warning::Substack and its RSS mirror returned no usable articles.' if ENV['GITHUB_ACTIONS']
+        puts '::warning::Using cached Substack posts.' if ENV['GITHUB_ACTIONS'] && Jekyll.env == 'production'
       else
         Jekyll.logger.info 'External posts:', "Imported #{fresh.size} Substack articles from #{source}."
       end
@@ -150,7 +154,11 @@ module ExternalPosts
       doc.data['description'] = content[:summary]
       doc.data['date'] = content[:published]
       doc.data['redirect'] = url
-      doc.data['tags'] = ['Substack'] if source_name == 'substack.com'
+      if source_name == 'substack.com'
+        doc.data['tags'] = ['Substack']
+        doc.data['layout'] = 'external'
+        doc.data['sitemap'] = false
+      end
       doc.content = content[:content].to_s
       site.collections['posts'].docs << doc
     end

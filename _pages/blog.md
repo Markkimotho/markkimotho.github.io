@@ -1,9 +1,9 @@
 ---
 layout: default
 permalink: /blog/
-title: Blog
+title: Writing
 nav: true
-nav_order: 1
+nav_order: 2
 portfolio_section: writing
 pagination:
   enabled: true
@@ -19,15 +19,10 @@ pagination:
 
 <div class="post portfolio-writing">
 
-{% assign blog_description_size = site.blog_description | size %}
-
-{% if blog_description_size > 0 %}
-
-  <div class="header-bar">
-    <h1 class="sr-only">{{ page.title }}</h1>
-    <h2>{{ site.blog_description }}</h2>
-  </div>
-  {% endif %}
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+  <p class="post-description">{{ site.blog_description }}</p>
+</header>
 
 {% include blog_tag_filters.liquid %}
 

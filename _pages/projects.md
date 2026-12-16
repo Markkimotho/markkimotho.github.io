@@ -2,18 +2,13 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: A growing collection of my projects made for work and fun alike.
-description_as_heading: true
+description: Applications, open-source tools, and experiments I’ve built for work and for fun.
 nav: true
-nav_order: 3
+nav_order: 1
 display_categories: [work, open-source, fun]
 horizontal: true
 portfolio_section: projects
 ---
-
-The selected work on the [homepage]({{ '/' | relative_url }}) is a starting point. This archive includes applications, tools, and experiments. Each entry opens a project page with more detail; the [full repository list](https://github.com/Markkimotho?tab=repositories) is on GitHub.
-
-<!-- pages/projects.md -->
 
 <nav class="project-filters" id="all" aria-label="Filter projects">
   <a class="filter-chip project-filter is-active" href="#all" data-project-filter="all" aria-current="true">All</a>

@@ -9,6 +9,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_plugins/**"
+      - "_pages/substack.json"
       - "test/**"
       - "**.scss"
       - "**.bib"
@@ -41,6 +42,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_plugins/**"
+      - "_pages/substack.json"
       - "test/**"
       - "**.scss"
       - "**.bib"
@@ -139,6 +141,7 @@ jobs:
           pip3 install --upgrade nbconvert pyyaml reportlab
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          bundle exec ruby test/verify_substack.rb
       - name: Check built-site links 🔗
         uses: lycheeverse/lychee-action@v1.9.0
         with:
