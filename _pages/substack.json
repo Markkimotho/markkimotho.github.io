@@ -1,0 +1,6 @@
+---
+permalink: /substack.json
+sitemap: false
+layout: null
+---
+{{ site.data.substack | jsonify }}

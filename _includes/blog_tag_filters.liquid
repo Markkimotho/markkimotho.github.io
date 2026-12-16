@@ -1,24 +1,52 @@
-{% assign available_tags = site.tags | sort %}
-{% if available_tags.size > 0 %}
-  <nav class="blog-filters" aria-label="Filter blog posts by tag">
+<nav class="blog-filters" aria-label="Filter writing">
+  <a
+    class="filter-chip"
+    href="{{ '/blog/' | relative_url }}"
+    {% unless include.active_tag or include.category %}
+      aria-current="page"
+    {% endunless %}
+    >All posts</a
+  >
+  {% if site.tags.Substack %}
     <a
-      class="filter-chip{% if include.active_tag == blank %} is-active{% endif %}"
-      href="{{ '/blog/' | relative_url }}"
-      {% if include.active_tag == blank %}
+      class="filter-chip"
+      href="{{ '/blog/tag/substack/' | relative_url }}"
+      {% if include.active_tag == 'Substack' %}
         aria-current="page"
       {% endif %}
-      >All</a
+      >Substack</a
     >
-    {% for tag in available_tags %}
-      <a
-        class="filter-chip{% if tag[0] == include.active_tag %} is-active{% endif %}"
-        href="{{ tag[0] | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}"
-        {% if tag[0] == include.active_tag %}
-          aria-current="page"
-        {% endif %}
-      >
-        {{- tag[0] | escape -}}
-      </a>
-    {% endfor %}
-  </nav>
-{% endif %}
+  {% endif %}
+  {% if site.categories.projects %}
+    <a
+      class="filter-chip"
+      href="{{ '/blog/category/projects/' | relative_url }}"
+      {% if include.category == 'projects' %}
+        aria-current="page"
+      {% endif %}
+      >Project notes</a
+    >
+  {% endif %}
+  <details
+    {% if include.active_tag and include.active_tag != 'Substack' %}
+      open
+    {% endif %}
+  >
+    <summary>Topics</summary>
+    <div class="writing-topics">
+      {% assign available_tags = site.tags | sort %}
+      {% for tag in available_tags %}
+        {% if tag[0] == 'Substack' %}{% continue %}{% endif %}
+        <a
+          class="filter-chip"
+          href="{{ tag[0] | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}"
+          {% if tag[0] == include.active_tag %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- tag[0] | escape -}}
+        </a>
+      {% endfor %}
+    </div>
+  </details>
+</nav>

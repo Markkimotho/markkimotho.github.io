@@ -15,11 +15,11 @@ layout: default
             <th scope="row">{{ post.date | date: '%b %d, %Y' }}</th>
             <td>
               {% if post.redirect == blank %}
-                <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
               {% elsif post.redirect contains '://' %}
-                <a class="post-link" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+                <a class="post-link" href="{{ post.redirect }}" target="_blank">{{ post.title | escape }}</a>
               {% else %}
-                <a class="post-link" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+                <a class="post-link" href="{{ post.redirect | relative_url }}">{{ post.title | escape }}</a>
               {% endif %}
             </td>
           </tr>

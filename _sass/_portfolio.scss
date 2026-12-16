@@ -26,8 +26,10 @@ h6 {
   padding-bottom: 1.5rem;
 
   .post-title {
-    font-size: clamp(2rem, 4vw, 2.7rem);
-    font-weight: 600;
+    font-family: var(--display-face);
+    font-size: clamp(2.15rem, 4vw, 3.1rem);
+    letter-spacing: -0.035em;
+    font-weight: 500;
     line-height: 1.2;
     margin-bottom: 0.55rem;
   }
@@ -52,31 +54,6 @@ h6 {
   font-size: 1.18rem;
   font-weight: 600;
   margin-top: 2rem;
-}
-
-.post > article > h2.home-feed-heading {
-  border-bottom: 1px solid var(--global-divider-color);
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.35;
-  margin: 3rem 0 0.35rem;
-  padding-bottom: 0.6rem;
-
-  a {
-    color: var(--global-text-color);
-    display: inline-flex;
-    gap: 0.35rem;
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--global-theme-color);
-    }
-  }
-
-  span {
-    font-size: 0.95rem;
-  }
 }
 
 .post-content,
@@ -217,6 +194,26 @@ h6 {
 
 .blog-filters {
   margin: 1.6rem 0 2rem;
+  align-items: center;
+  details {
+    flex: 1 0 auto;
+    &[open] {
+      flex-basis: 100%;
+    }
+  }
+  summary {
+    width: fit-content;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0.35rem 0.55rem;
+  }
+  .writing-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
 }
 
 .filter-chip {
@@ -229,6 +226,7 @@ h6 {
 
   &:hover,
   &:focus-visible,
+  &[aria-current="page"],
   &.is-active {
     background: var(--global-theme-color);
     border-color: var(--global-theme-color);
@@ -376,28 +374,13 @@ h6 {
 
 // Writing and biography use the same quiet hierarchy as the project archive.
 .portfolio-writing {
-  .header-bar {
-    border-bottom: 1px solid var(--global-divider-color);
-    margin-bottom: 2rem;
-    padding: 0 0 1.5rem;
-    text-align: left;
-
-    h2 {
-      color: var(--global-text-color);
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 600;
-      line-height: 1.25;
-      max-width: 42rem;
-      margin-bottom: 0;
-    }
-  }
-
   .post-list li {
     border-bottom: 1px solid var(--global-divider-color);
     padding: 1.1rem 0 1.4rem;
   }
 
   .post-list h3 {
+    font-weight: 500;
     font-size: 1.25rem;
     line-height: 1.35;
   }

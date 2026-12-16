@@ -8,6 +8,9 @@ on:
     paths:
       - "assets/**"
       - "_sass/**"
+      - "_plugins/**"
+      - "_pages/substack.json"
+      - "test/**"
       - "**.scss"
       - "**.bib"
       - "**.html"
@@ -38,6 +41,9 @@ on:
     paths:
       - "assets/**"
       - "_sass/**"
+      - "_plugins/**"
+      - "_pages/substack.json"
+      - "test/**"
       - "**.scss"
       - "**.bib"
       - "**.html"
@@ -63,8 +69,8 @@ on:
       - "!README.md"
   workflow_dispatch:
   schedule:
-    # Mondays at 06:17 in Nairobi (03:17 UTC).
-    - cron: "17 3 * * 1"
+    # Refresh external writing every six hours.
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: write
@@ -103,8 +109,20 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
+      - name: Test external post imports
+        run: bundle exec ruby test/external_posts_test.rb
+      - name: Load previously published Substack metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Bootstrap from the checked-in archive on the first deployment.
+          if gh api "repos/$GITHUB_REPOSITORY/contents/substack.json?ref=gh-pages" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/posts.json"; then
+            mv "$RUNNER_TEMP/posts.json" _data/substack.json
+          elif ! grep -q 'Not Found' "$RUNNER_TEMP/posts.json"; then
+            exit 1
+          fi
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
@@ -123,6 +141,7 @@ jobs:
           pip3 install --upgrade nbconvert pyyaml reportlab
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          bundle exec ruby test/verify_substack.rb
       - name: Check built-site links 🔗
         uses: lycheeverse/lychee-action@v1.9.0
         with:

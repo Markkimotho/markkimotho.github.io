@@ -1,9 +1,9 @@
 ---
 layout: default
 permalink: /blog/
-title: Blog
+title: Writing
 nav: true
-nav_order: 1
+nav_order: 2
 portfolio_section: writing
 pagination:
   enabled: true
@@ -19,15 +19,10 @@ pagination:
 
 <div class="post portfolio-writing">
 
-{% assign blog_description_size = site.blog_description | size %}
-
-{% if blog_description_size > 0 %}
-
-  <div class="header-bar">
-    <h1 class="sr-only">{{ page.title }}</h1>
-    <h2>{{ site.blog_description }}</h2>
-  </div>
-  {% endif %}
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+  <p class="post-description">{{ site.blog_description }}</p>
+</header>
 
 {% include blog_tag_filters.liquid %}
 
@@ -48,8 +43,8 @@ pagination:
 <div class="float-right">
 <i class="fa-solid fa-thumbtack fa-xs"></i>
 </div>
-<h3 class="card-title text-lowercase">{{ post.title }}</h3>
-<p class="card-text">{{ post.description }}</p>
+<h3 class="card-title text-lowercase">{{ post.title | escape }}</h3>
+<p class="card-text">{{ post.description | escape }}</p>
 
                     {% if post.external_source == blank %}
                       {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
@@ -104,19 +99,19 @@ pagination:
 {% endif %}
         <h3>
         {% if post.redirect == blank %}
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
         {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title | escape }}</a>
           <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title | escape }}</a>
         {% endif %}
       </h3>
-      <p>{{ post.description }}</p>
+      <p>{{ post.description | escape }}</p>
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
+        {% if post.external_source == blank or post.feed_content != blank %}{{ read_time }} min read &nbsp; &middot; &nbsp;{% endif %}
         {{ post.date | date: '%B %d, %Y' }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}

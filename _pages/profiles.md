@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /people/
-title: People
+title: About
 description: The person behind the work
 description_as_heading: true
 nav: true
