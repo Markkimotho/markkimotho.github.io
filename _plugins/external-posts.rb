@@ -1,3 +1,5 @@
+require 'cgi'
+require 'json'
 require 'feedjira'
 require 'httparty'
 require 'jekyll'
@@ -24,40 +26,93 @@ module ExternalPosts
     end
 
     def fetch_from_rss(site, src)
-      feed = nil
+      entries = read_feed(src)
+      if src['rss2json_fallback']
+        entries = substack_entries(site, src, entries)
+      elsif !entries
+        entries = cached_entries(site&.data&.dig('external_feed_fallbacks', src['name']))
+      end
 
+      process_entries(site, src, entries)
+    end
+
+    def read_feed(src)
       3.times do |attempt|
-        response = nil
-        begin
-          response = HTTParty.get(src['rss_url'], timeout: 15)
-          raise "HTTP #{response.code}" unless response.code == 200
+        response = HTTParty.get(src['rss_url'], timeout: 15, headers: {
+          'User-Agent' => 'MarkTinegaPortfolio/1.0 (+https://markkimotho.github.io/)',
+          'Accept' => 'application/rss+xml, application/atom+xml, application/xml'
+        })
+        raise "HTTP #{response.code}" unless response.code == 200
 
-          feed = Feedjira.parse(response.body.to_s)
-          break
-        rescue StandardError => e
-          content_type = response&.headers&.[]('content-type') || 'unknown'
-          Jekyll.logger.warn 'External posts:',
-            "#{src['name']} feed attempt #{attempt + 1}/3 failed " \
-            "(HTTP #{response&.code || 'unknown'}, #{content_type}): #{e.class}: #{e.message}"
-          sleep(attempt + 1) if attempt < 2
-        end
+        entries = Feedjira.parse(response.body.to_s).entries
+        raise 'Empty feed' if entries.empty?
+
+        return entries
+      rescue StandardError => e
+        Jekyll.logger.warn 'External posts:', "#{src['name']} feed attempt #{attempt + 1}/3 failed: #{e.message}"
+        sleep(attempt + 1) if attempt < 2
+      end
+      nil
+    end
+
+    def cached_entries(posts)
+      Array(posts).map do |post|
+        CachedEntry.new(post['url'], post['title'], nil, post['summary'], Time.iso8601(post['published']))
+      end
+    end
+
+    # Some GitHub runners receive 403 from Substack. The public RSS mirror
+    # returns only the latest ten items, so preserve older links by URL.
+    def mirrored_entries(src)
+      url = "https://api.rss2json.com/v1/api.json?rss_url=#{CGI.escape(src['rss_url'])}"
+      response = HTTParty.get(url, timeout: 15)
+      raise "HTTP #{response.code}" unless response.code == 200
+
+      feed = JSON.parse(response.body)
+      raise 'Unexpected publication' unless feed.dig('feed', 'url') == src['rss_url']
+
+      feed.fetch('items').map do |item|
+        CachedEntry.new(item['link'], item['title'], nil, item['description'], Time.strptime(item['pubDate'] + ' UTC', '%F %T %Z'))
+      end
+    rescue StandardError => e
+      Jekyll.logger.warn 'External posts:', "RSS mirror unavailable: #{e.message}"
+      []
+    end
+
+    def substack_entries(site, src, entries)
+      source = entries ? 'RSS' : 'RSS2JSON'
+      fresh = substack_metadata(entries || mirrored_entries(src), src)
+      if fresh.empty?
+        Jekyll.logger.warn 'External posts:', 'No usable Substack updates. Keeping the previous archive.'
+        puts '::warning::Substack and its RSS mirror returned no usable articles.' if ENV['GITHUB_ACTIONS']
+      else
+        Jekyll.logger.info 'External posts:', "Imported #{fresh.size} Substack articles from #{source}."
       end
 
-      unless feed
-        cached_posts = site&.data&.dig('external_feed_fallbacks', src['name'])
-        if cached_posts&.any?
-          Jekyll.logger.warn 'External posts:', "Using #{cached_posts.length} cached #{src['name']} posts for this build."
-          entries = cached_posts.map do |post|
-            CachedEntry.new(post['url'], post['title'], post['summary'], post['summary'], Time.parse(post['published'].to_s))
-          end
-          process_entries(site, src, entries)
-        else
-          Jekyll.logger.warn 'External posts:', "Skipping #{src['name']} for this build; the next build will retry."
-        end
-        return
-      end
+      previous = site.data['substack'] || site.data.dig('external_feed_fallbacks', src['name'])
+      archive = (fresh + Array(previous)).uniq { |post| post['url'] }
+      archive.reject! { |post| Array(src['exclude_urls']).include?(post['url']) }
+      site.data['substack'] = archive.sort_by { |post| post['published'] }.reverse
+      cached_entries(site.data['substack'])
+    end
 
-      process_entries(site, src, feed.entries)
+    # Only publish plain metadata and canonical article links. Never render
+    # remote article HTML as a Jekyll template.
+    def substack_metadata(entries, src)
+      publication = URI(src['rss_url']).origin
+      entries.filter_map do |entry|
+        url = entry.url.to_s.split(/[?#]/).first.to_s.delete_suffix('/')
+        next unless url.match?(%r{\A#{Regexp.escape(publication)}/p/[a-zA-Z0-9_-]+\z})
+        next if Array(src['exclude_urls']).include?(url) || !entry.published
+
+        title = Nokogiri::HTML.fragment(entry.title.to_s).text.strip
+        next if title.empty?
+
+        {
+          'url' => url, 'title' => title, 'published' => entry.published.utc.iso8601,
+          'summary' => Nokogiri::HTML.fragment(entry.summary.to_s).text.strip
+        }
+      end
     end
 
     def process_entries(site, src, entries)
@@ -95,7 +150,8 @@ module ExternalPosts
       doc.data['description'] = content[:summary]
       doc.data['date'] = content[:published]
       doc.data['redirect'] = url
-      doc.content = content[:content]
+      doc.data['tags'] = ['Substack'] if source_name == 'substack.com'
+      doc.content = content[:content].to_s
       site.collections['posts'].docs << doc
     end
 

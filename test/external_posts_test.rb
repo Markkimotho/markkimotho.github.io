@@ -79,4 +79,42 @@ class ExternalPostsTest < Minitest::Test
     assert_equal 'One', entries.first.title
     assert_equal Time.utc(2026, 3, 30, 11, 1, 57), entries.first.published
   end
+
+  def test_mirror_refreshes_archive_when_substack_blocks_the_runner
+    src = SOURCE.merge('rss2json_fallback' => true, 'exclude_urls' => ['https://example.com/p/chat'])
+    old = { 'url' => 'https://example.com/p/old', 'title' => 'Old', 'published' => '2025-01-01T00:00:00Z' }
+    site = Struct.new(:data).new({ 'substack' => [old] })
+    item = { 'title' => 'New', 'link' => 'https://example.com/p/new?ref=feed', 'pubDate' => '2026-05-01 12:00:00',
+             'description' => '<p>Summary</p>' }
+    items = [item, item, item.merge('link' => 'https://example.com/p/chat/'), item.merge('link' => 'https://other.example/p/bad')]
+    mirror = { 'feed' => { 'url' => src['rss_url'] }, 'items' => items }
+    request = lambda do |url, **_options|
+      url == src['rss_url'] ? Response.new(403, '', {}) : Response.new(200, mirror.to_json, {})
+    end
+
+    with_method(HTTParty, :get, request) do
+      with_method(@generator, :sleep, ->(_seconds) {}) do
+        with_method(@generator, :process_entries, ->(_site, _src, entries) { entries }) do
+          entries = @generator.fetch_from_rss(site, src)
+          assert_equal ['New', 'Old'], entries.map(&:title)
+          assert_equal 'Summary', entries.first.summary
+          assert_equal Time.utc(2026, 5, 1, 12), entries.first.published
+          assert_equal 'https://example.com/p/new', site.data['substack'].first['url']
+        end
+      end
+    end
+  end
+
+  def test_live_update_survives_a_later_outage
+    src = SOURCE.merge('rss2json_fallback' => true)
+    site = Struct.new(:data).new({})
+    entry = ExternalPosts::ExternalPostsGenerator::CachedEntry.new('https://example.com/p/test', 'One', nil, nil, Time.utc(2026))
+    @generator.substack_entries(site, src, [entry])
+    entry.title = 'Updated'
+    @generator.substack_entries(site, src, [entry])
+
+    with_method(@generator, :mirrored_entries, ->(_src) { [] }) do
+      assert_equal ['Updated'], @generator.substack_entries(site, src, nil).map(&:title)
+    end
+  end
 end
