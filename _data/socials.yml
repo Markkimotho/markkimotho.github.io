@@ -47,5 +47,5 @@ rss_icon: true # set to true to show the RSS icon
 # zotero_username: # your zotero username
 custom_social: # can be any name here other than the ones already defined above
   logo: https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcbe3c2dd-3a71-4de2-9ea3-b8c7ade6668c_2765x1843.jpeg # can be png, svg, jpg
-  title: Request & Response on Substack
+  title: Request & Response
   url: https://ktinega.substack.com/
