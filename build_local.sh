@@ -67,8 +67,9 @@ if [[ "$serve" == true ]]; then
       [[ -n "$pid" ]] && listeners+=("$pid")
     done < <(lsof -nP -t -iTCP:"$port" -sTCP:LISTEN)
 
+    # Bash 3.2 with nounset treats an empty array as unbound.
     # Only reclaim a preview started by this script, serving this build directory.
-    for pid in "${listeners[@]}"; do
+    for pid in ${listeners[@]+"${listeners[@]}"}; do
       owner=$(ps -p "$pid" -o uid= | tr -d ' ')
       command_line=$(ps -ww -p "$pid" -o args=)
       if [[ "$owner" != "$(id -u)" || "$command_line" != *" -m http.server $port --bind 127.0.0.1 --directory $build_dir" ]]; then

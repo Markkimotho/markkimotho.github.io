@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 256">
+  <defs>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0l64 32M64 0L0 32" stroke="#416794" stroke-width=".8" opacity=".32"/>
+    </pattern>
+    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0" stroke="#203858" stroke-width="2"/>
+    </pattern>
+    <g id="layer" stroke="#162f50" stroke-width="3" stroke-linejoin="round">
+      <path fill="#77a4e6" d="M135 78v18l105 53 105-53V78"/>
+      <path fill="url(#shade)" d="M240 130v19l105-53V78z"/>
+      <path fill="#e0eeff" d="M135 78l105-53 105 53-105 53z"/>
+      <path stroke-linecap="round" d="M148 94l3 1.5m7 3.5 3 1.5m7 3.5 3 1.5m37 18 19 9.5"/>
+    </g>
+    <g id="trace" fill="#e0eeff" stroke="#234a77" stroke-width="2.5">
+      <path fill="none" d="M134 129L71 97V63L-2 27m121 123-37-19-82 41m126 10-51 26H31L0 224"/>
+      <circle cx="71" cy="63" r="5"/><circle cx="117" cy="149" r="5"/><circle cx="74" cy="208" r="5"/>
+    </g>
+  </defs>
+  <path fill="#c5dbf6" d="M0 0h480v256H0z"/>
+  <path fill="url(#grid)" d="M0 0h480v256H0z"/>
+  <use xlink:href="#trace"/><use xlink:href="#trace" transform="translate(480 0) scale(-1 1)"/>
+  <use xlink:href="#layer" y="84"/><use xlink:href="#layer" y="42"/><use xlink:href="#layer"/>
+  <g stroke="#162f50" stroke-width="3" stroke-linejoin="round">
+    <path fill="#78a8ea" d="M187 78l53-27 53 27-53 27z"/>
+    <path fill="none" d="M204 69l53 27m-35-36 54 27m-72 0 54-27m-35 36 53-27"/>
+  </g>
+</svg>
