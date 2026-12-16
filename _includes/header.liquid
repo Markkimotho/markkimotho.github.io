@@ -3,9 +3,7 @@
   <nav id="navbar" class="navbar navbar-light {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       <a class="navbar-brand monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home">
-        {{- site.first_name | slice: 0 -}}
-        {{- site.last_name | slice: 0 -}}
-        <span>.</span>
+        {% include monogram.svg %}
       </a>
       <!-- Navbar Toggle -->
       <button

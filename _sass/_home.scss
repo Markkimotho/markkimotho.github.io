@@ -46,11 +46,17 @@ body.fixed-top-nav {
   }
 
   .monogram {
-    font: bold 2.12rem/1 var(--display-face);
-    letter-spacing: -0.105em;
-    span {
-      color: var(--ink-accent);
-      padding-left: 0.06em;
+    padding: 0;
+    color: var(--global-text-color);
+
+    svg {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:is(:hover, :focus-visible) .ink-swish {
+        animation: sweep-underline 360ms ease-out;
+      }
     }
   }
 
