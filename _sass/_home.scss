@@ -142,7 +142,7 @@ body.fixed-top-nav {
         height: 0.19em;
         bottom: -0.12em;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 246 17' preserveAspectRatio='none'%3E%3Cpath fill='%23ed652e' d='M2 13Q85 -4 196 3Q260 9 241 11Q122 4 3 17Q-2 17 2 13Z'/%3E%3C/svg%3E")
-          center/100% 100%;
+          center/100% 100% no-repeat;
       }
     }
   }
@@ -156,9 +156,20 @@ body.fixed-top-nav {
     margin-bottom: 0.85rem;
   }
   .intro-copy > p:last-of-type {
-    max-width: 30rem;
+    max-width: min(33rem, 89%);
     line-height: 1.65;
     font-size: 1.125rem;
+    text-wrap: pretty;
+
+    a {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      &:hover,
+      &:focus-visible {
+        text-decoration-thickness: 2px;
+      }
+    }
   }
 }
 
@@ -244,6 +255,57 @@ body.fixed-top-nav {
     left: -36%;
     bottom: 2%;
     transform: rotate(8deg);
+  }
+}
+
+// The finished artwork is the default, including for reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 span::after {
+    animation: sweep-underline 480ms 160ms ease-out backwards;
+  }
+
+  .portrait-loop path,
+  .portrait-rays path {
+    stroke-dasharray: 1;
+    animation: draw-stroke 720ms 590ms ease-in-out backwards;
+  }
+
+  .portrait-loop path:last-child {
+    animation-duration: 170ms;
+    animation-delay: 1260ms;
+  }
+
+  .portrait-rays path {
+    animation-duration: 160ms;
+    animation-delay: 1420ms;
+    &:nth-child(2) {
+      animation-delay: 1530ms;
+    }
+    &:nth-child(3) {
+      animation-delay: 1640ms;
+    }
+  }
+
+  @keyframes sweep-underline {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes draw-stroke {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 }
 
@@ -371,6 +433,8 @@ body.fixed-top-nav {
       margin-block: 0.7rem 1.1rem;
     }
     .intro-copy > p:last-of-type {
+      max-width: 33rem;
+      margin-inline: auto;
       font-size: 1rem;
     }
     .intro-location,

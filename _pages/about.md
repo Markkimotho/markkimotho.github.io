@@ -21,4 +21,4 @@ latest_posts:
   limit: 3
 ---
 
-I build speech tools, machine learning infrastructure, and web applications. I write about what I learn along the way.
+I build things with code and explore the intersection of technology and creativity. I write about the web, programming, personal growth, and the future of tech on [Substack](https://ktinega.substack.com/). Always open to collaborations — feel free to reach out.
