@@ -1,12 +1,20 @@
+{% assign details = site.data.repositories.repo_details[include.repo.repository] %}
+{% assign slug = include.repo.repository | split: '/' | last | downcase | replace: '_', '-' %}
+{% assign sketch = details.slug | default: slug %}
+{% assign description = details.description | default: include.repo.description | default: 'View the source and commit history on GitHub.' %}
 <div class="project-tile">
   <a class="project-entry active-repo" href="https://github.com/{{ include.repo.repository }}">
-    {% include project_sketch.liquid project=include.repo %}
+    {% include project_sketch.liquid slug=sketch %}
     {% include project_arrow.liquid %}
-    <h3>{{ include.repo.title | escape }}</h3>
-    <p>{{ include.repo.description | escape }}</p>
+    <h3>{{ details.title | default: include.repo.repository | escape }}</h3>
+    <p>{{ description | truncate: 165 | escape }}</p>
     <div class="repo-activity">
-      <span>{{ include.repo.commits }} commits</span>
-      <span>{{ include.repo.days }} active days</span>
+      <span>
+        {{- include.repo.commits }} commit{% unless include.repo.commits == 1 %}s{% endunless -%}
+      </span>
+      <span>
+        {{- include.repo.days }} active day{% unless include.repo.days == 1 %}s{% endunless -%}
+      </span>
     </div>
   </a>
 </div>

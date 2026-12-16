@@ -1,0 +1,6 @@
+---
+permalink: /repository-activity.json
+sitemap: false
+layout: null
+---
+{{ site.data.repository_activity | jsonify }}

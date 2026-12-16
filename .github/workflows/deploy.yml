@@ -10,6 +10,9 @@ on:
       - "_sass/**"
       - "_plugins/**"
       - "bin/version_assets.rb"
+      - "bin/refresh_repositories.rb"
+      - "_data/repository_activity.json"
+      - "_pages/repository-activity.json"
       - "_pages/substack.json"
       - "test/**"
       - "**.scss"
@@ -44,6 +47,9 @@ on:
       - "_sass/**"
       - "_plugins/**"
       - "bin/version_assets.rb"
+      - "bin/refresh_repositories.rb"
+      - "_data/repository_activity.json"
+      - "_pages/repository-activity.json"
       - "_pages/substack.json"
       - "test/**"
       - "**.scss"
@@ -71,7 +77,7 @@ on:
       - "!README.md"
   workflow_dispatch:
   schedule:
-    # Refresh external writing every six hours.
+    # Refresh GitHub activity and external writing every six hours.
     - cron: "17 */6 * * *"
 
 permissions:
@@ -115,6 +121,19 @@ jobs:
           bundler-cache: true
       - name: Test external post imports
         run: bundle exec ruby test/external_posts_test.rb
+      - name: Test repository ranking
+        run: bundle exec ruby test/repository_activity_test.rb
+      - name: Refresh public GitHub activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! ruby bin/refresh_repositories.rb; then
+            echo "::warning::Using the last available repository ranking"
+            if gh api "repos/$GITHUB_REPOSITORY/contents/repository-activity.json?ref=gh-pages" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/repos.json" &&
+              jq -e '.as_of and .window_days and (.repositories | length == 6)' "$RUNNER_TEMP/repos.json" > /dev/null; then
+              mv "$RUNNER_TEMP/repos.json" _data/repository_activity.json
+            fi
+          fi
       - name: Load previously published Substack metadata
         env:
           GH_TOKEN: ${{ github.token }}

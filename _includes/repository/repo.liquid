@@ -12,7 +12,7 @@
 {% endif %}
 
 <div class="repo text-center">
-  {% assign fallback_note = site.data.repositories.github_repo_fallbacks[include.repository] %}
+  {% assign fallback_note = site.data.repositories.repo_details[include.repository].description %}
   {% if fallback_note %}
     <a class="repo-text-card" href="https://github.com/{{ include.repository }}">
       <strong>

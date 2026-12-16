@@ -1,5 +1,6 @@
 # Check the final Pages output after stylesheet trimming and fingerprinting.
 require 'digest'
+require 'json'
 require 'nokogiri'
 
 Dir.chdir(ARGV.fetch(0, '_site')) do
@@ -46,6 +47,16 @@ Dir.chdir(ARGV.fetch(0, '_site')) do
       abort "Wrong Next link in #{file}" unless pager.at_css('[rel="next"]')&.[]('href') == paths[index + 1]
     end
   end
+
+  repos = Nokogiri::HTML(File.read('repositories/index.html'))
+  sections = repos.css('.repository-group').map { |section| section['aria-labelledby'] }
+  abort 'Unexpected repository section order' unless sections == %w[github-overview most-active selected-repositories]
+  snapshot = JSON.parse(File.read('repository-activity.json'))
+  expected = snapshot.fetch('repositories').map { |repo| "https://github.com/#{repo.fetch('repository')}" }
+  featured = repos.css('a.active-repo').map { |link| link['href'] }
+  abort 'Incorrect featured repositories' unless featured.size == 6 && featured == expected
+  links = featured + repos.css('.github-repository-grid a').map { |link| link['href'] }
+  abort 'Duplicate repository cards' unless links.map(&:downcase).uniq.size == links.size
 
   cv = Nokogiri::HTML(File.read('cv/index.html'))
   abort 'Missing CV navigation' unless cv.at_css('#navbarNav a[href="/cv/"][aria-current="page"]')

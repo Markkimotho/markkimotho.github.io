@@ -9,29 +9,7 @@ portfolio_section: repositories
 ---
 
 {% assign repos = site.data.repositories %}
-
-<section class="repository-group" aria-labelledby="most-active">
-  <div class="project-group-heading">
-    <h2 id="most-active">Most active</h2>
-    <span>{{ repos.activity_period }}</span>
-  </div>
-  <div class="active-repo-grid">
-  {% for repo in repos.most_active %}
-    {% include repository/active.liquid repo=repo %}
-  {% endfor %}
-  </div>
-</section>
-
-<section class="repository-group" aria-labelledby="selected-repositories">
-  <div class="project-group-heading">
-    <h2 id="selected-repositories">{{ repos.github_repos.size }} more repositories</h2>
-  </div>
-  <div class="github-repository-grid">
-  {% for repo in repos.github_repos %}
-    {% include repository/repo.liquid repository=repo %}
-  {% endfor %}
-  </div>
-</section>
+{% assign activity = site.data.repository_activity %}
 
 <section class="repository-group" aria-labelledby="github-overview">
   <div class="project-group-heading">
@@ -41,6 +19,39 @@ portfolio_section: repositories
   {% for user in repos.github_users %}
     {% include repository/repo_user.liquid username=user %}
   {% endfor %}
+  </div>
+</section>
+
+<section class="repository-group" aria-labelledby="most-active">
+  <div class="project-group-heading">
+    <h2 id="most-active">Most active</h2>
+    <span>{{ activity.window_days }} days ending {{ activity.as_of | date: "%b %-d, %Y" }}</span>
+  </div>
+  <div class="active-repo-grid">
+  {% for repo in activity.repositories %}
+    {% include repository/active.liquid repo=repo %}
+  {% endfor %}
+  </div>
+</section>
+
+{% assign featured = activity.repositories | map: 'repository' | join: '|' | downcase | split: '|' %}
+{% assign remaining_count = 0 %}
+{% capture remaining_cards %}
+{% for repo in repos.github_repos %}
+{% assign key = repo | downcase %}
+{% unless featured contains key %}
+{% assign remaining_count = remaining_count | plus: 1 %}
+{% include repository/repo.liquid repository=repo %}
+{% endunless %}
+{% endfor %}
+{% endcapture %}
+
+<section class="repository-group" aria-labelledby="selected-repositories">
+  <div class="project-group-heading">
+    <h2 id="selected-repositories">{{ remaining_count }} more repositories</h2>
+  </div>
+  <div class="github-repository-grid">
+    {{ remaining_cards }}
   </div>
 </section>
 

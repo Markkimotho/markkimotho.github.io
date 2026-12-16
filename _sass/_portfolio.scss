@@ -126,6 +126,7 @@ h6 {
 }
 
 .project-entry.active-repo {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
