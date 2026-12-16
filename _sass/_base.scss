@@ -369,7 +369,7 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.navbar-toggler.collapsed {
+.navbar-toggler[aria-expanded="false"] {
   .top-bar {
     transform: rotate(0);
   }

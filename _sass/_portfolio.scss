@@ -7,6 +7,7 @@ body {
     "Segoe UI",
     sans-serif;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -26,12 +27,24 @@ h6 {
   padding-bottom: 1.5rem;
 
   .post-title {
+    width: fit-content;
+    text-wrap: pretty;
     font-family: var(--display-face);
     font-size: clamp(2.15rem, 4vw, 3.1rem);
     letter-spacing: -0.035em;
     font-weight: 500;
     line-height: 1.2;
-    margin-bottom: 0.55rem;
+    margin-bottom: 1rem;
+    &::after {
+      content: "";
+      display: block;
+      width: min(100%, 11rem);
+      height: 0.2em;
+      border-top: 0.09em solid var(--ink-accent);
+      border-radius: 60% 40% 0 0;
+      transform: rotate(-1deg);
+      margin-top: 0.08em;
+    }
   }
 
   .post-description,
@@ -91,6 +104,7 @@ h6 {
 }
 
 .cv .card {
+  background: transparent;
   border: 0;
   border-bottom: 1px solid var(--global-divider-color);
   border-radius: 0;
@@ -99,29 +113,9 @@ h6 {
   padding: 1.25rem 0 !important;
 
   .card-title {
-    font-size: 1.18rem;
-    font-weight: 600;
+    font: 500 1.8rem/1.2 var(--display-face);
     margin-bottom: 1rem;
-  }
-}
-
-// Project archive: cards grouped by kind of work.
-.portfolio-projects {
-  > article > p:first-child {
-    color: var(--global-text-color-light);
-    font-size: 1.02rem;
-    line-height: 1.7;
-    max-width: 44rem;
-  }
-
-  .projects .project-grid {
-    display: grid;
-    gap: 0.85rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .projects .project-tile {
-    min-width: 0;
+    scroll-margin-top: 6rem;
   }
 }
 
@@ -134,36 +128,37 @@ h6 {
   }
 }
 
-.github-overview,
-.github-repository-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-
-  .repo {
-    flex: 1 1 20rem;
-
-    img {
-      max-width: 100%;
-    }
+.portfolio-repositories .repo {
+  max-width: 100%;
+  min-width: 0;
+  a:not(.repo-text-card) {
+    display: block;
+  }
+  img {
+    height: auto;
   }
 }
 
-.github-overview .repo {
-  max-width: 36rem;
+.github-overview {
+  max-width: 32rem;
 }
-
-.github-repository-grid .repo {
-  max-width: calc(50% - 0.25rem);
+.github-repository-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  @media (max-width: 740px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .repo-text-card {
   display: grid;
   gap: 0.65rem;
-  min-height: 9.5rem;
+  height: 100%;
+  background: var(--global-card-bg-color);
   padding: 1rem 1.25rem;
   border: 1px solid var(--global-divider-color);
-  border-radius: 0.3rem;
+  border-radius: 0.65rem;
   color: var(--global-text-color);
   text-align: left;
   overflow-wrap: anywhere;
@@ -220,9 +215,9 @@ h6 {
   border: 1px solid var(--global-divider-color);
   border-radius: 999px;
   color: var(--global-text-color-light);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   line-height: 1.2;
-  padding: 0.42rem 0.8rem;
+  padding: 0.57rem 1rem;
 
   &:hover,
   &:focus-visible,
@@ -235,98 +230,246 @@ h6 {
   }
 }
 
-.project-group {
-  scroll-margin-top: 6rem;
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-latin-600-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
 }
 
-.project-group[hidden] {
-  display: none;
-}
+.portfolio-projects .post-header {
+  position: relative;
+  padding-right: 30%;
 
-.project-group-heading {
-  border-bottom: 1px solid var(--global-divider-color);
-  margin: 3rem 0 0.75rem;
-  padding-bottom: 0.55rem;
-
-  h2 {
-    color: var(--global-theme-color);
-    font-size: 1.2rem;
-    font-weight: 650;
-    margin: 0;
+  .paper-plane {
+    position: absolute;
+    width: min(27%, 17rem);
+    top: 0;
+    right: 2%;
+    overflow: visible;
   }
 }
 
-.projects a.project-entry {
+.project-group {
+  scroll-margin-top: 10rem;
+  &[hidden] {
+    display: none;
+  }
+}
+
+.project-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.2rem 0 1.1rem;
+
+  &::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--global-divider-color);
+  }
+  h2 {
+    font:
+      600 2.2rem/1.15 "Caveat",
+      cursive;
+    letter-spacing: 0;
+    margin: 0;
+    transform: rotate(-2deg);
+  }
+  span {
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.project-tile {
+  --wash: #ffa677;
+  --tilt: -1deg;
+  &:nth-child(4n + 2) {
+    --wash: #8cbef1;
+  }
+  &:nth-child(4n + 3) {
+    --wash: #ffc94d;
+  }
+  &:nth-child(4n) {
+    --wash: #76c8aa;
+  }
+  &:nth-child(even) {
+    --tilt: 1deg;
+  }
+}
+
+.project-entry {
+  display: block;
+  position: relative;
+  height: 100%;
+  padding: 1.2rem;
+  color: var(--global-text-color);
   background: var(--global-card-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 0.5rem;
-  color: var(--global-text-color);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 8.5rem;
-  overflow: hidden;
-  padding: 0.85rem;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 0 rgba(56, 45, 14, 0.05);
 
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.9rem 0 0.45rem;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+    text-wrap: pretty;
+  }
   &:hover,
   &:focus-visible {
+    color: var(--global-text-color);
     border-color: var(--global-theme-color);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    text-decoration: none;
-
-    h3,
+    box-shadow: 0 8px 18px rgba(56, 45, 14, 0.1);
     .project-entry-arrow {
       color: var(--global-theme-color);
+    }
+    .sketch-wash {
+      opacity: 0.85;
     }
   }
 }
 
-.project-entry-image {
-  margin: -0.85rem -0.85rem 0.7rem;
+.project-sketch {
+  width: 3.65rem;
+  display: block;
+  margin-left: -0.22rem;
+  transform: rotate(-5deg);
 
-  figure {
-    margin: 0;
-  }
-
-  img.project-list-thumb {
-    display: block;
-    height: 4rem;
-    object-fit: cover;
-    width: 100%;
+  .sketch-wash {
+    fill: var(--wash);
+    opacity: 0.55;
   }
 }
-
-.project-entry-content {
-  min-width: 0;
-
-  h3 {
-    font-size: 0.98rem;
-    font-weight: 650;
-    line-height: 1.3;
-    margin: 0 0 0.3rem;
-  }
-
-  p {
-    color: var(--global-text-color-light);
-    display: -webkit-box;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    margin: 0;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-}
-
 .project-entry-arrow {
-  align-self: flex-end;
-  font-size: 1rem;
-  line-height: 1;
-  margin-top: auto;
-  padding-top: 0.5rem;
+  position: absolute;
+  top: 1.2rem;
+  right: 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-plane .flight-line {
+    animation: trail 1.4s ease-out;
+  }
+  .paper-plane .plane {
+    animation: glide 1.1s ease-out;
+  }
+  .project-tile {
+    animation: card-in 360ms ease-out backwards;
+    @for $i from 1 through 3 {
+      &:nth-child(4n + #{$i + 1}) {
+        animation-delay: 55ms * $i;
+      }
+    }
+  }
+  .project-entry,
+  .project-entry-arrow,
+  .project-sketch,
+  .selected-work img,
+  .repo > a {
+    transition:
+      transform 230ms ease,
+      box-shadow 230ms ease,
+      border-color 230ms ease;
+  }
+  .project-entry:is(:hover, :focus-visible) {
+    transform: translateY(-5px) rotate(var(--tilt));
+    .project-entry-arrow {
+      transform: translate(3px, -3px);
+    }
+    .project-sketch {
+      transform: rotate(5deg) scale(1.1);
+    }
+  }
+  .selected-work a:is(:hover, :focus-visible) img,
+  .repo > a:is(:hover, :focus-visible) {
+    transform: translateY(-4px) rotate(-0.7deg);
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) rotate(var(--tilt));
+    }
+  }
+  @keyframes trail {
+    from {
+      stroke-dashoffset: 100;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      stroke-dashoffset: 0;
+      clip-path: inset(0);
+    }
+  }
+  @keyframes glide {
+    from {
+      transform: translate(-54px, 26px) rotate(-4deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    72% {
+      transform: translate(3px, -3px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767.98px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portfolio-projects .post-header {
+    padding-right: 0;
+    .paper-plane {
+      width: min(38%, 11rem);
+      top: -0.4rem;
+    }
+    .post-description {
+      margin-top: 1.5rem;
+    }
+  }
+}
+@media (max-width: 535px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .project-entry {
+    padding: 1.1rem;
+    h3 {
+      margin-top: 0.55rem;
+    }
+  }
+  .project-sketch {
+    width: 3rem;
+  }
+  .project-filters .filter-chip {
+    padding-inline: 0.62rem;
+  }
 }
 
 // Project pages keep the content easy to scan without altering their claims.
@@ -442,16 +585,9 @@ h6 {
   }
 
   .people-portrait {
-    margin: 0;
+    margin-top: 1.3rem;
+    width: 92%;
     max-width: 16rem;
-
-    img {
-      aspect-ratio: 4 / 5;
-      display: block;
-      height: auto;
-      object-fit: cover;
-      width: 100%;
-    }
   }
 
   .people-links {
@@ -580,10 +716,6 @@ h6 {
 }
 
 @media (max-width: 991.98px) and (min-width: 576px) {
-  .portfolio-projects .projects .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .portfolio-people .people-play ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -598,11 +730,6 @@ h6 {
 }
 
 @media (max-width: 575.98px) {
-  .portfolio-projects .projects .project-grid {
-    gap: 0.7rem;
-    grid-template-columns: 1fr;
-  }
-
   .news .table th {
     white-space: normal;
     width: 6rem !important;
@@ -630,20 +757,154 @@ h6 {
   .portfolio-people .people-play li:nth-child(even) {
     margin-left: -0.5rem;
   }
+}
 
-  .github-repository-grid .repo {
-    max-width: 100%;
+.post {
+  overflow-wrap: anywhere;
+  .post-header .post-description {
+    font-size: 1.08rem;
   }
-
-  .projects a.project-entry {
-    min-height: 8.5rem;
+  .post-tags {
+    margin-bottom: 0;
   }
-
-  .project-entry-image {
-    margin-bottom: 0.6rem;
+  .post-content,
+  &.portfolio-project-detail article {
+    max-width: 49rem;
+    h2 {
+      font: 500 clamp(1.65rem, 3vw, 2rem) / 1.25 var(--display-face);
+    }
+    h3 {
+      font-size: 1.24rem;
+    }
+    img {
+      max-width: 100%;
+    }
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
   }
+  .archive .table,
+  .news .table {
+    tr + tr {
+      border-top: 1px solid var(--global-divider-color);
+    }
+    th,
+    td {
+      padding: 0.95rem 0.5rem 0.95rem 0;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    th {
+      width: 8rem;
+      white-space: nowrap;
+      color: var(--global-text-color-light);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    a {
+      color: var(--global-text-color);
+      font-weight: 400;
+    }
+    a:hover,
+    a:focus-visible {
+      color: var(--global-theme-color);
+    }
+  }
+}
+.portfolio-cv {
+  .post-header {
+    position: relative;
+  }
+  .resume-download {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    background: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 0.5rem;
+    padding: 0.65rem 1rem;
+    margin-top: 1rem;
+    &:hover,
+    &:focus-visible {
+      background: var(--global-theme-color);
+      text-decoration: none;
+    }
+    @media (min-width: 660px) {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+  .cv-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.6rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .cv {
+    .list-group-item {
+      background: transparent;
+      padding-inline: 0;
+    }
+    .badge {
+      background: transparent !important;
+      color: var(--global-theme-color) !important;
+      box-shadow: none;
+      font-size: 0.83rem;
+      text-transform: none !important;
+    }
+    .font-weight-light {
+      font-weight: 400 !important;
+    }
+    .table-cv {
+      line-height: 1.55;
+    }
+    .table-cv.table-responsive {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+    }
+    .table-cv.table-responsive td:first-child {
+      width: 12rem;
+    }
+    a.btncv {
+      border: none;
+      padding: 0;
+      text-transform: none;
+      font-size: 1rem;
+      color: var(--global-theme-color) !important;
+    }
+    @media (max-width: 640px) {
+      .table-cv.table-responsive td {
+        display: block;
+        padding-left: 0 !important;
+      }
+      .table-cv.table-responsive tr {
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+}
 
-  .project-entry-arrow {
-    font-size: 1rem;
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-people .people-play li {
+    transition: none;
+  }
+  html.transition,
+  html.transition *,
+  html.transition *::before,
+  html.transition *::after {
+    transition: none !important;
   }
 }

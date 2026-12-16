@@ -30,8 +30,19 @@ body.fixed-top-nav {
   box-shadow: none;
 
   > .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     min-height: 76px;
     padding: 0 24px;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+
+  .portfolio-menu {
+    margin-left: auto;
   }
 
   .monogram {
@@ -44,6 +55,7 @@ body.fixed-top-nav {
   }
 
   .navbar-nav {
+    flex-direction: row;
     align-items: center;
     gap: clamp(1rem, 2.4vw, 2rem);
 
@@ -411,12 +423,36 @@ body.fixed-top-nav {
     > .container {
       min-height: 64px;
     }
+    .navbar-toggler {
+      display: block;
+      min-height: 64px;
+      padding: 0.8rem;
+    }
+    .portfolio-menu {
+      width: 100%;
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+    }
+    .navbar-toggler[aria-expanded="false"] + .portfolio-menu {
+      display: none;
+    }
     .navbar-nav {
-      gap: 0.2rem;
-      padding-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 1rem;
+      text-align: center;
+      padding: 0.3rem 0 1rem;
+      .nav-link {
+        padding: 0.65rem 0;
+      }
     }
     .toggle-container {
       margin-left: 0;
+    }
+    #light-toggle,
+    #search-toggle {
+      width: 100%;
+      min-height: 44px;
     }
   }
   body.fixed-top-nav {

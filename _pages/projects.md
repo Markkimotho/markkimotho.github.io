@@ -75,4 +75,4 @@ portfolio_section: projects
   {% endif %}
 {% endif %}
 </div>
-<script src="{{ '/assets/js/projects-filter.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/projects-filter.js' | relative_url | bust_file_cache }}" defer></script>

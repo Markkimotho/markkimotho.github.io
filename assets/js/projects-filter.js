@@ -5,7 +5,7 @@
 
   const categories = new Set(groups.map((group) => group.dataset.projectCategory));
   const selectedCategory = () => {
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hash = window.location.hash.slice(1);
     return categories.has(hash) ? hash : "all";
   };
 
@@ -24,13 +24,11 @@
 
   for (const filter of filters) {
     filter.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
+      if (selectedCategory() === filter.dataset.projectFilter) return;
       window.history.pushState(null, "", filter.href);
       applyFilter();
-      document.getElementById(filter.dataset.projectFilter).scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
     });
   }
 

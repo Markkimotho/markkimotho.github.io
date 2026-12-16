@@ -14,7 +14,7 @@ featured:
     description: A self-hosted platform for building and running ML models and AI agents.
   - title: Uzi
     url: https://github.com/uzi-org/
-    description: A place to share African stories, culture, and everyday experiences.
+    description: Bringing the world to Africa through inclusive education and access to AI via USSD and SMS.
 announcements:
   limit: 3
 latest_posts:

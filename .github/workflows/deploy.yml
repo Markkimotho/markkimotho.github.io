@@ -9,6 +9,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_plugins/**"
+      - "bin/version_assets.rb"
       - "_pages/substack.json"
       - "test/**"
       - "**.scss"
@@ -42,6 +43,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_plugins/**"
+      - "bin/version_assets.rb"
       - "_pages/substack.json"
       - "test/**"
       - "**.scss"
@@ -151,6 +153,8 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+          ruby bin/version_assets.rb
+          bundle exec ruby test/verify_navigation.rb
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

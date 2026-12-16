@@ -33,6 +33,8 @@ back_to_top: true # set to false to disable the back to top button
 repo_stats_url: https://github-stats-extended.vercel.app
 repo_theme_light: default
 repo_theme_dark: dark
+repo_palette_light: "title_color=ad431d&icon_color=ad431d&text_color=20201d&bg_color=ffffff&border_color=dbdad2&border_radius=10"
+repo_palette_dark: "title_color=ff986d&icon_color=ff986d&text_color=f7f5ec&bg_color=222629&border_color=42433d&border_radius=10"
 repo_trophies:
   enabled: true
   theme_light: flat # https://github.com/ryo-ma/github-profile-trophy

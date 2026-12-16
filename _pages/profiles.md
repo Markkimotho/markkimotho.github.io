@@ -2,8 +2,7 @@
 layout: page
 permalink: /people/
 title: About
-description: The person behind the work
-description_as_heading: true
+description: The person behind the work.
 nav: true
 nav_order: 7
 portfolio_section: people
@@ -14,6 +13,7 @@ portfolio_section: people
     <p class="people-label">Mark Tinega · Nairobi, Kenya</p>
     <h2>I build things with code and stay curious about what they can make possible.</h2>
     <p>I'm a machine learning engineer and software engineer working across speech, ML infrastructure, and the web. Right now, that includes <a href="https://github.com/semajehq/">Semaje</a>, <a href="https://github.com/kiongahq/">Kionga</a>, and <a href="https://github.com/uzi-org/">Uzi</a>.</p>
+    <p>Uzi aims to bring the world to Africa. Its projects focus on inclusive education and making AI accessible through USSD and SMS.</p>
     <p>I write about programming, creativity, and what I learn while building. If something here interests you, I'd be glad to hear from you.</p>
     <div class="people-links" aria-label="Find or contact Mark">
       <a href="mailto:kimothomark93@gmail.com">Email <span aria-hidden="true">↗</span></a>
@@ -22,9 +22,9 @@ portfolio_section: people
       <a href="https://ktinega.substack.com">Substack <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <figure class="people-portrait">
-    <img src="{{ '/assets/img/mark_prof_pic.jpg' | relative_url }}" alt="Mark Tinega" loading="eager" width="3052" height="3815">
-  </figure>
+  <div class="people-portrait intro-portrait">
+    {% include figure.liquid path="/assets/img/mark_prof_pic.jpg" alt="Mark Tinega" loading="eager" sizes="256px" width=480 height=600 %}
+  </div>
 </div>
 
 <section class="people-play" aria-labelledby="people-play-heading">

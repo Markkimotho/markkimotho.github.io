@@ -1,24 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 256">
   <defs>
-    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
-      <circle fill="#693017" opacity=".28" cx="1" cy="2" r=".8"/>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#814729" opacity=".3"/>
     </pattern>
-    <g id="tree" fill="#3c251c">
-      <path d="M-9 0Q5-50-15-79L-62-101l36 11-19-21 34 27 10 13 2-38 5 28 20-23-17 30-3 21 36-36 24-6-22 11L7-40Q3-19 12 0"/>
-      <path d="M-87-104q-5-6 13-11 4-10 24-7 4-6 21-6 16-10 40-4 20-3 24 4 25-2 28 6 21 0 25 10 11 6-22 6l-32 4-19-3-27 6-20-4-29 5-26-2zM21-92q2-7 15-7 6-8 17-5 13-4 19 0 19 0 18 6 21 9-26 7-31 4-43-1zM-64-90q1-6 14-5 11-6 18 1 20 0 12 5l-21 3z"/>
-    </g>
+    <clipPath id="earth"><circle cx="240" cy="128" r="93"/></clipPath>
   </defs>
   <path fill="#f8df9f" d="M0 0h480v256H0z"/>
-  <circle cx="306" cy="111" r="75" fill="#e96d30"/>
-  <circle cx="306" cy="111" r="75" fill="url(#grain)"/>
-  <path fill="#db9441" d="M0 120l55-11 70 13 55-6 27 4 18-3 48 18 16-7 21 4 48-20 31-2 48-16 43-3v166H0"/>
-  <path fill="#b4532d" d="M0 146q92-4 136 6 33-22 75-11t81 12q49-3 110-32 39-9 78 4v135H0"/>
-  <path fill="#823923" d="M0 141q126-9 201 37 87 12 164-11t115-9v102H0"/>
-  <path fill="url(#grain)" d="M0 120l282 26 198-56v166H0z"/>
-  <use xlink:href="#tree" transform="translate(385 199) scale(.41)"/>
-  <use xlink:href="#tree" transform="translate(139 196) scale(1.1)"/>
-  <path fill="#3c251c" d="M0 183Q89 160 172 192T332 207Q403 173 480 182v74H0z"/>
-  <g fill="none" stroke="#3c251c" stroke-width="3" stroke-linecap="round">
-    <path d="M368 54q10-2 15 6 3-10 14-12M400 76q6-1 11 4 2-6 9-8M342 69q6 0 10 5 2-6 8-7"/>
+  <circle cx="240" cy="128" r="114" fill="url(#dots)"/>
+  <g stroke="#472d1f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="240" cy="128" r="93" fill="#fff1ce"/>
+    <g clip-path="url(#earth)">
+      <path fill="none" stroke-width="1.5" opacity=".55" d="M147 129h186M138 76Q240 99 342 76M138 179Q240 156 342 179M240 34v188M240 34C164 34 164 222 240 222S316 34 240 34Z"/>
+      <path fill="#eb8437" d="M192 97l13-11 23-1 4 6 16 2 4-5 18 4 10 19 10 14 10-2-8 13-12 10-5 12 2 12-10 7-5 13-13 13-10 1-8-18-5-11 3-16-7-15 1-8-9-4-15 4-14-5-5-14zM287 159l-3 17-7 6-2-9zM315 47l-44 3-4 9-19-6-7-11-15 16 2 6-13 3 1 11 13-5 5-8 13 10 5-3 9 8 15 2 14 9 12 17 14-10 6 2 8 15 13-1zM144 60l22 7 7 19-6 6-15-12-9 5zM138 121l18 9 12 12-11 23-6 12z"/>
+    </g>
+    <path fill="none" stroke-dasharray="5 8" d="M10 95Q55 35 125 81L159 105M307 180Q387 237 470 166"/>
+    <g transform="rotate(-9 100 131)">
+      <rect x="61" y="85" width="72" height="112" rx="12" fill="#dc632d"/>
+      <rect x="69" y="96" width="56" height="49" rx="3" fill="#fff3cb"/>
+      <path d="M76 106h42v27H76zM77 107l20 16 20-16" fill="#f6b949"/>
+      <path fill="none" stroke-width="6" d="M78 157h4m13 0h4m13 0h4M78 170h4m13 0h4m13 0h4M78 183h4m13 0h4m13 0h4"/>
+    </g>
+    <g transform="rotate(10 388 115)">
+      <path d="M389 87q-24-17-53-9v68q30-9 53 7 23-16 53-7V78q-29-8-53 9z" fill="#ec8a3c"/>
+      <path d="M389 81q-19-15-47-10v67q27-5 47 9 20-14 47-9V71q-28-5-47 10v66" fill="#fff2ce"/>
+      <path d="M353 89q14-2 25 5m-25 8q14-2 25 5m-25 8q14-2 25 5m22-26q10-7 25-5m-25 18q10-7 25-5m-25 18q10-7 25-5" fill="none"/>
+    </g>
   </g>
 </svg>
