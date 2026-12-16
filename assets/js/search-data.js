@@ -32,14 +32,14 @@ ninja.data = [{
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "If you want to collaborate or hire me, this is your page",
+          description: "Experience, education, and technical skills.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
           },
         },{id: "nav-about",
           title: "About",
-          description: "The person behind the work",
+          description: "The person behind the work.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/people/";
