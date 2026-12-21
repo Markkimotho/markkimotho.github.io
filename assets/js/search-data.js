@@ -44,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
-        },{id: "post-separating-users-from-customers-building-a-multi-role-pos-system",
+        },{id: "post-seo-for-beginners-how-google-finds-and-ranks-your-website",
+      
+        title: 'SEO for Beginners: How Google Finds and Ranks Your Website <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+      
+      description: "Follow a page from crawling to indexing, then check what its titles, links and speed tell Google.",
+      section: "Posts",
+      handler: () => {
+        
+          window.open("https://ktinega.substack.com/p/seo-optimizing-your-site-for-search", "_blank");
+        
+      },
+    },{id: "post-separating-users-from-customers-building-a-multi-role-pos-system",
       
         title: "Separating Users from Customers: Building a Multi-Role POS System",
       
