@@ -44,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
-        },{id: "post-seo-for-beginners-how-google-finds-and-ranks-your-website",
+        },{id: "post-common-web-threats-phishing-malware-and-ddos-explained",
+      
+        title: 'Common Web Threats: Phishing, Malware and DDoS Explained <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+      
+      description: "What can a suspicious email, an infected download and an unavailable website tell you about an attack?",
+      section: "Posts",
+      handler: () => {
+        
+          window.open("https://ktinega.substack.com/p/understanding-web-threats-the-dark", "_blank");
+        
+      },
+    },{id: "post-seo-for-beginners-how-google-finds-and-ranks-your-website",
       
         title: 'SEO for Beginners: How Google Finds and Ranks Your Website <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
       
